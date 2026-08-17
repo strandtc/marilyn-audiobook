@@ -1,0 +1,8 @@
+# publish only the page and the audio
+*
+!.gitignore
+!.nojekyll
+!robots.txt
+!index.html
+!audio/
+!audio/*.mp3

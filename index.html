@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Life &amp; Times of Marilyn Strandt</title>
+<meta name="description" content="The audiobook of Marilyn Strandt's memoir, in her own words.">
+<!-- Shareable by link, but not something to be found by searching her name. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f0e7d8">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23231d18'/><text y='.9em' x='.5em' font-size='62' text-anchor='middle' font-family='Georgia,serif' fill='%23f0e7d8'>M</text></svg>">
+<style>
+/* ───────────────────────────────────────────────────────────────
+   Set like a book, not an app. Warm paper, deep ink, farm red.
+   Everything is oversized on purpose: the first listener is 83.
+   ─────────────────────────────────────────────────────────────── */
+:root{
+  --paper:#f0e7d8;
+  --paper-2:#e7dcc9;
+  --rule:#d3c4ab;
+  --ink:#231d18;
+  --ink-soft:#5c5045;
+  --red:#8c3826;
+  --red-bright:#a8452f;
+  --shadow:rgba(35,29,24,.16);
+
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",
+          Charter,"Bitstream Charter",Georgia,"Times New Roman",serif;
+
+  --step:clamp(1.18rem,.95rem + .78vw,1.5rem);
+  --bar-h:clamp(112px,10vw,136px);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#191512; --paper-2:#221c17; --rule:#3b322a;
+    --ink:#f0e7d8; --ink-soft:#b3a493; --red:#d97a5c; --red-bright:#e88f70;
+    --shadow:rgba(0,0,0,.5);
+  }
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font:var(--step)/1.62 var(--serif);
+  padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom) + 1.5rem);
+  /* A whisper of paper tooth. Inline SVG — nothing is fetched. */
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");
+}
+.wrap{max-width:46rem;margin:0 auto;padding:0 clamp(1.1rem,4vw,2rem)}
+
+/* ── half-title ─────────────────────────────────────────────── */
+header{padding:clamp(3rem,9vw,5.5rem) 0 clamp(1.5rem,4vw,2.5rem);text-align:center}
+h1{
+  font-size:clamp(2.5rem,1.6rem + 4.4vw,4.6rem);line-height:1.02;
+  font-weight:400;margin:0;letter-spacing:-.015em
+}
+h1 .amp{font-style:italic;color:var(--red)}
+.rule{
+  width:clamp(70px,18vw,130px);height:2px;margin:clamp(1.8rem,4.5vw,2.6rem) auto 0;
+  background:linear-gradient(90deg,transparent,var(--rule) 18%,var(--rule) 82%,transparent)
+}
+
+/* ── resume card ────────────────────────────────────────────── */
+.resume{
+  margin:clamp(2rem,5vw,3rem) 0 0;background:var(--paper-2);
+  border:1px solid var(--rule);border-radius:3px;
+  padding:clamp(1.3rem,4vw,1.9rem);
+  box-shadow:0 1px 0 var(--rule),0 14px 30px -22px var(--shadow)
+}
+.resume[hidden]{display:none}
+.resume .lbl{
+  font-size:.7em;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--ink-soft);margin:0 0 .55em
+}
+.resume .ch{margin:0 0 1rem;font-size:1.24em;line-height:1.3}
+
+/* ── buttons ────────────────────────────────────────────────── */
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.big{
+  display:flex;align-items:center;justify-content:center;gap:.65em;
+  width:100%;min-height:72px;padding:.7em 1.2em;
+  background:var(--red);color:#fdf7ec;border:none;border-radius:3px;
+  font-size:1.08em;letter-spacing:.02em;
+  box-shadow:0 10px 20px -14px var(--red);
+  transition:background .16s ease,transform .1s ease
+}
+.big:hover{background:var(--red-bright)}
+.big:active{transform:translateY(1px)}
+@media (prefers-color-scheme:dark){ .big{color:#191512} }
+
+/* ── the chapter list ───────────────────────────────────────── */
+ol{list-style:none;margin:clamp(1.6rem,5vw,2.4rem) 0 3rem;padding:0}
+li{border-bottom:1px solid var(--rule)}
+li:first-child{border-top:1px solid var(--rule)}
+.row{
+  display:flex;align-items:baseline;gap:clamp(.7rem,2.5vw,1.1rem);width:100%;
+  background:none;border:none;text-align:left;
+  padding:clamp(1.05rem,3.4vw,1.35rem) .35rem;min-height:74px;
+  transition:background .14s ease
+}
+.row:hover{background:var(--paper-2)}
+.row .num{
+  flex:0 0 2.4ch;text-align:right;color:var(--ink-soft);
+  font-variant-numeric:tabular-nums
+}
+.row .ttl{flex:1;line-height:1.32}
+.row .dur{
+  flex:0 0 auto;color:var(--ink-soft);font-variant-numeric:tabular-nums;
+  font-size:.85em
+}
+.row[aria-current="true"] .ttl,
+.row[aria-current="true"] .num{color:var(--red)}
+
+/* ── the bar ────────────────────────────────────────────────── */
+.bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:10;
+  background:var(--paper-2);border-top:1px solid var(--rule);
+  box-shadow:0 -8px 28px -20px var(--shadow);
+  padding:.55rem clamp(.7rem,3vw,1.5rem) calc(.55rem + env(safe-area-inset-bottom));
+  transform:translateY(102%);transition:transform .32s cubic-bezier(.2,.8,.3,1)
+}
+.bar.on{transform:none}
+.bar-in{max-width:46rem;margin:0 auto}
+.now{
+  display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+  font-size:.8em;margin:0 .2rem .4rem
+}
+.now .t{
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-style:italic
+}
+.now .time{color:var(--ink-soft);font-variant-numeric:tabular-nums;flex:0 0 auto}
+
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:34px;
+  background:none;margin:0;display:block;cursor:pointer
+}
+input[type=range]::-webkit-slider-runnable-track{
+  height:6px;border-radius:3px;background:var(--rule)
+}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--rule)}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:26px;height:26px;border-radius:50%;
+  background:var(--red);border:3px solid var(--paper-2);margin-top:-10px
+}
+input[type=range]::-moz-range-thumb{
+  width:26px;height:26px;border-radius:50%;background:var(--red);
+  border:3px solid var(--paper-2)
+}
+
+.controls{display:flex;align-items:center;justify-content:center;gap:clamp(.5rem,2.5vw,1rem)}
+.ctl{
+  background:none;border:1px solid var(--rule);border-radius:3px;
+  min-width:74px;min-height:58px;padding:.3em .5em;
+  font-size:.78em;line-height:1.15;color:var(--ink-soft);
+  transition:border-color .14s ease,color .14s ease
+}
+.ctl:hover:not(:disabled){border-color:var(--red);color:var(--red)}
+.ctl:disabled{opacity:.34;cursor:default}
+.ctl b{display:block;font-size:1.32em;font-weight:400;color:var(--ink)}
+.ctl:disabled b{color:var(--ink-soft)}
+.play{
+  background:var(--red);border-color:var(--red);color:#fdf7ec;
+  min-width:104px;min-height:66px;font-size:1.02em
+}
+.play:hover{background:var(--red-bright);border-color:var(--red-bright);color:#fdf7ec}
+@media (prefers-color-scheme:dark){ .play,.play:hover{color:#191512} }
+
+.speed{
+  display:flex;justify-content:center;align-items:center;gap:.5em;
+  margin:.5rem 0 .1rem;font-size:.72em;color:var(--ink-soft)
+}
+.speed button{
+  background:none;border:1px solid transparent;border-radius:2px;
+  padding:.34em .7em;color:var(--ink-soft);font-size:1em;min-height:36px
+}
+.speed button[aria-pressed=true]{border-color:var(--rule);color:var(--red)}
+
+/* Below this the five fixed-width buttons overrun the screen; let them
+   share whatever width there is instead of running off the edge. */
+@media (max-width:520px){
+  .controls{gap:.4rem}
+  .ctl{min-width:0;flex:1 1 0}
+  .play{flex:1.5 1 0;min-width:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+
+/* staggered settling-in on load */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rise{animation:rise .6s cubic-bezier(.2,.8,.3,1) both}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="rise">
+    <h1>Life <span class="amp">&amp;</span> Times of Marilyn Strandt</h1>
+    <div class="rule"></div>
+  </header>
+
+  <section class="resume rise" id="resume" hidden style="animation-delay:.1s">
+    <p class="lbl">Where you left off</p>
+    <p class="ch" id="resumeCh"></p>
+    <button class="big" id="resumeBtn">Continue listening</button>
+  </section>
+
+  <ol id="list" class="rise" style="animation-delay:.16s"></ol>
+</div>
+
+<div class="bar" id="bar">
+  <div class="bar-in">
+    <p class="now">
+      <span class="t" id="nowTitle">&nbsp;</span>
+      <span class="time" id="nowTime">0:00</span>
+    </p>
+    <input type="range" id="seek" min="0" max="100" step="1" value="0"
+           aria-label="Position in this chapter">
+    <div class="controls">
+      <button class="ctl" id="prev"><b>&#8676;</b>Previous</button>
+      <button class="ctl" id="back"><b>&#8630;</b>Back 15s</button>
+      <button class="ctl play" id="play"><b>&#9654;</b>Play</button>
+      <button class="ctl" id="fwd"><b>&#8631;</b>Ahead 15s</button>
+      <button class="ctl" id="next"><b>&#8677;</b>Next</button>
+    </div>
+    <div class="speed">
+      <span>Speed</span>
+      <button data-r="0.85">Slower</button>
+      <button data-r="1" aria-pressed="true">Normal</button>
+      <button data-r="1.15">Faster</button>
+    </div>
+  </div>
+</div>
+
+<audio id="audio" preload="metadata"></audio>
+
+<script>
+const CHAPTERS = [{"num": 0, "title": "Opening, and a note before you begin", "part": "", "part_title": "", "tape": false, "file": "00-front-matter.mp3", "src": "audio/00-front-matter.mp3", "seconds": 145.3}, {"num": 1, "title": "Two families and a beer truck", "part": "One", "part_title": "Before her", "tape": false, "file": "01-two-families-and-a-beer-truck.mp3", "src": "audio/01-two-families-and-a-beer-truck.mp3", "seconds": 752.0}, {"num": 2, "title": "Phoenix, and a year of letters", "part": null, "part_title": null, "tape": true, "file": "02-phoenix-and-a-year-of-letters.mp3", "src": "audio/02-phoenix-and-a-year-of-letters.mp3", "seconds": 312.4}, {"num": 3, "title": "A log cabin, and a baptism in the sink", "part": "Two", "part_title": "The black house", "tape": false, "file": "03-a-log-cabin-and-a-baptism-in-the-sink.mp3", "src": "audio/03-a-log-cabin-and-a-baptism-in-the-sink.mp3", "seconds": 406.3}, {"num": 4, "title": "Rooms in the swamps", "part": null, "part_title": null, "tape": false, "file": "04-rooms-in-the-swamps.mp3", "src": "audio/04-rooms-in-the-swamps.mp3", "seconds": 193.2}, {"num": 5, "title": "Chickens under the stove", "part": null, "part_title": null, "tape": true, "file": "05-chickens-under-the-stove.mp3", "src": "audio/05-chickens-under-the-stove.mp3", "seconds": 626.1}, {"num": 6, "title": "My mother's kitchen", "part": null, "part_title": null, "tape": true, "file": "06-my-mother-s-kitchen.mp3", "src": "audio/06-my-mother-s-kitchen.mp3", "seconds": 421.1}, {"num": 7, "title": "The bonfires", "part": null, "part_title": null, "tape": true, "file": "07-the-bonfires.mp3", "src": "audio/07-the-bonfires.mp3", "seconds": 217.6}, {"num": 8, "title": "Mother's gone on a trip", "part": "Three", "part_title": "The year everything went", "tape": false, "file": "08-mother-s-gone-on-a-trip.mp3", "src": "audio/08-mother-s-gone-on-a-trip.mp3", "seconds": 396.4}, {"num": 9, "title": "Art, your house is on fire", "part": null, "part_title": null, "tape": false, "file": "09-art-your-house-is-on-fire.mp3", "src": "audio/09-art-your-house-is-on-fire.mp3", "seconds": 192.6}, {"num": 10, "title": "Nine months in a granary", "part": null, "part_title": null, "tape": true, "file": "10-nine-months-in-a-granary.mp3", "src": "audio/10-nine-months-in-a-granary.mp3", "seconds": 523.5}, {"num": 11, "title": "A chair for Christmas", "part": null, "part_title": null, "tape": true, "file": "11-a-chair-for-christmas.mp3", "src": "audio/11-a-chair-for-christmas.mp3", "seconds": 324.3}, {"num": 12, "title": "Twelve", "part": "Four", "part_title": "The girl who ran the house", "tape": true, "file": "12-twelve.mp3", "src": "audio/12-twelve.mp3", "seconds": 341.9}, {"num": 13, "title": "Four hundred people and no police", "part": null, "part_title": null, "tape": true, "file": "13-four-hundred-people-and-no-police.mp3", "src": "audio/13-four-hundred-people-and-no-police.mp3", "seconds": 486.8}, {"num": 14, "title": "I didn't have any competition", "part": null, "part_title": null, "tape": false, "file": "14-i-didn-t-have-any-competition.mp3", "src": "audio/14-i-didn-t-have-any-competition.mp3", "seconds": 184.5}, {"num": 15, "title": "The pile of dog shit", "part": "Five", "part_title": "Learning how to learn", "tape": true, "file": "15-the-pile-of-dog-shit.mp3", "src": "audio/15-the-pile-of-dog-shit.mp3", "seconds": 465.0}, {"num": 16, "title": "Home every weekend", "part": null, "part_title": null, "tape": false, "file": "16-home-every-weekend.mp3", "src": "audio/16-home-every-weekend.mp3", "seconds": 308.3}, {"num": 17, "title": "A bicycle in the driveway", "part": null, "part_title": null, "tape": false, "file": "17-a-bicycle-in-the-driveway.mp3", "src": "audio/17-a-bicycle-in-the-driveway.mp3", "seconds": 171.5}, {"num": 18, "title": "The best school system in the state", "part": "Six", "part_title": "Seven years", "tape": true, "file": "18-the-best-school-system-in-the-state.mp3", "src": "audio/18-the-best-school-system-in-the-state.mp3", "seconds": 446.0}, {"num": 19, "title": "Amsterdam", "part": null, "part_title": null, "tape": true, "file": "19-amsterdam.mp3", "src": "audio/19-amsterdam.mp3", "seconds": 410.5}, {"num": 20, "title": "I think we should get married", "part": null, "part_title": null, "tape": true, "file": "20-i-think-we-should-get-married.mp3", "src": "audio/20-i-think-we-should-get-married.mp3", "seconds": 365.9}, {"num": 21, "title": "The big house", "part": null, "part_title": null, "tape": true, "file": "21-the-big-house.mp3", "src": "audio/21-the-big-house.mp3", "seconds": 230.8}, {"num": 22, "title": "Three months", "part": "Seven", "part_title": "The American dream", "tape": false, "file": "22-three-months.mp3", "src": "audio/22-three-months.mp3", "seconds": 368.2}, {"num": 23, "title": "A real need", "part": null, "part_title": null, "tape": true, "file": "23-a-real-need.mp3", "src": "audio/23-a-real-need.mp3", "seconds": 511.5}, {"num": 24, "title": "The creativity that is inside of me", "part": null, "part_title": null, "tape": true, "file": "24-the-creativity-that-is-inside-of-me.mp3", "src": "audio/24-the-creativity-that-is-inside-of-me.mp3", "seconds": 203.0}, {"num": 25, "title": "The class I didn't take", "part": null, "part_title": null, "tape": true, "file": "25-the-class-i-didn-t-take.mp3", "src": "audio/25-the-class-i-didn-t-take.mp3", "seconds": 147.4}, {"num": 26, "title": "He could have the house for the cat", "part": null, "part_title": null, "tape": true, "file": "26-he-could-have-the-house-for-the-cat.mp3", "src": "audio/26-he-could-have-the-house-for-the-cat.mp3", "seconds": 720.9}, {"num": 27, "title": "Yes, let's divorce", "part": null, "part_title": null, "tape": true, "file": "27-yes-let-s-divorce.mp3", "src": "audio/27-yes-let-s-divorce.mp3", "seconds": 483.2}, {"num": 28, "title": "The rent she paid in secret", "part": "Eight", "part_title": "On her own", "tape": true, "file": "28-the-rent-she-paid-in-secret.mp3", "src": "audio/28-the-rent-she-paid-in-secret.mp3", "seconds": 374.6}, {"num": 29, "title": "Don't feed me", "part": null, "part_title": null, "tape": false, "file": "29-don-t-feed-me.mp3", "src": "audio/29-don-t-feed-me.mp3", "seconds": 202.9}, {"num": 30, "title": "You son of a bitch", "part": null, "part_title": null, "tape": true, "file": "30-you-son-of-a-bitch.mp3", "src": "audio/30-you-son-of-a-bitch.mp3", "seconds": 222.9}, {"num": 31, "title": "Metal roses", "part": "Nine", "part_title": "Wild art woman", "tape": true, "file": "31-metal-roses.mp3", "src": "audio/31-metal-roses.mp3", "seconds": 587.4}, {"num": 32, "title": "Two houses burn", "part": null, "part_title": null, "tape": true, "file": "32-two-houses-burn.mp3", "src": "audio/32-two-houses-burn.mp3", "seconds": 415.6}, {"num": 33, "title": "I take what he can give", "part": null, "part_title": null, "tape": true, "file": "33-i-take-what-he-can-give.mp3", "src": "audio/33-i-take-what-he-can-give.mp3", "seconds": 565.5}, {"num": 34, "title": "Paris", "part": null, "part_title": null, "tape": true, "file": "34-paris.mp3", "src": "audio/34-paris.mp3", "seconds": 775.9}];
+const KEY = "marilyn-audiobook-v1";
+
+const $ = id => document.getElementById(id);
+const audio = $("audio");
+let idx = -1;
+let pendingSeek = null;   // position to apply once the file reports its duration
+let restoring = false;    // true while that restore is still in flight
+let listened = false;     // has anything actually played since this chapter loaded
+
+/* ── saved place ─────────────────────────────────────────────── */
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; }
+                     catch { return {}; } };
+const save = s => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} };
+let state = load();
+state.pos = state.pos || {};      // file -> seconds
+state.done = state.done || {};    // file -> true
+
+const clock = s => {
+  if (!isFinite(s)) return "0:00";
+  s = Math.max(0, Math.round(s));
+  const h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60;
+  return h ? `${h}:${String(m).padStart(2,"0")}:${String(x).padStart(2,"0")}`
+           : `${m}:${String(x).padStart(2,"0")}`;
+};
+
+/* ── the chapter list: number, title, length ─────────────────── */
+$("list").innerHTML = CHAPTERS.map((c, i) => `<li>
+    <button class="row" data-i="${i}">
+      <span class="num">${c.num ? c.num + "." : ""}</span>
+      <span class="ttl">${c.title}</span>
+      <span class="dur">${clock(c.seconds)}</span>
+    </button></li>`).join("");
+const rows = [...document.querySelectorAll(".row")];
+rows.forEach(r => r.addEventListener("click", () => start(+r.dataset.i, true)));
+
+function paintRows(){
+  rows.forEach((r, i) =>
+    r.setAttribute("aria-current", i === idx ? "true" : "false"));
+}
+
+/* ── resume card ─────────────────────────────────────────────── */
+function paintResume(){
+  const card = $("resume");
+  const i = CHAPTERS.findIndex(c => c.file === state.last);
+  if (i < 0) { card.hidden = true; return; }
+  card.hidden = false;
+  const c = CHAPTERS[i];
+  const at = state.pos[c.file] || 0;
+  $("resumeCh").innerHTML = (c.num ? `${c.num}. ` : "") + c.title +
+      (at > 20 ? ` <span style="color:var(--ink-soft)">&mdash; ${clock(at)} in</span>` : "");
+  $("resumeBtn").onclick = () => start(i, true);
+}
+
+/* ── playback ────────────────────────────────────────────────── */
+function start(i, play){
+  if (i < 0 || i >= CHAPTERS.length) return;
+  if (i !== idx){
+    rememberPosition();
+    idx = i;
+    audio.src = CHAPTERS[i].src;
+    const at = state.pos[CHAPTERS[i].file] || 0;
+    // currentTime cannot be set until the browser knows how long the file is,
+    // so hold the position and apply it on loadedmetadata. Rewind a breath, so
+    // you rejoin mid-sentence rather than mid-word.
+    pendingSeek = at > 5 ? at - 3 : 0;
+    restoring = pendingSeek > 0;
+    listened = false;
+    audio.load();
+  }
+  audio.playbackRate = state.rate || 1;
+  state.last = CHAPTERS[i].file;
+  save(state);
+  $("nowTitle").textContent = (CHAPTERS[i].num ? CHAPTERS[i].num + ". " : "") +
+                              CHAPTERS[i].title;
+  $("bar").classList.add("on");
+  $("prev").disabled = i === 0;
+  $("next").disabled = i === CHAPTERS.length - 1;
+  paintRows(); paintResume();
+  if (play) audio.play().catch(() => {});
+  media();
+}
+
+$("play").onclick = () => {
+  if (idx < 0) return start(firstUnfinished(), true);
+  audio.paused ? audio.play().catch(() => {}) : audio.pause();
+};
+function nudge(seconds){
+  if (idx < 0) return;
+  const d = audio.duration;
+  // Clamp just short of the end: seeking exactly to duration fires "ended" and
+  // would skip the listener into the next chapter instead of moving them on.
+  const limit = isFinite(d) && d > 0 ? d - 0.25 : Infinity;
+  seek_to(Math.min(limit, Math.max(0, audio.currentTime + seconds)));
+}
+function seek_to(t){
+  if (!isFinite(t)) return;
+  if (audio.readyState === 0) { pendingSeek = t; return; }
+  restoring = false;
+  listened = true;
+  try { audio.currentTime = t; } catch { pendingSeek = t; }
+  paintTime();
+}
+$("back").onclick = () => nudge(-15);
+$("fwd").onclick  = () => nudge(15);
+$("prev").onclick = () => start(idx - 1, true);
+$("next").onclick = () => start(idx + 1, true);
+
+function firstUnfinished(){
+  const i = CHAPTERS.findIndex(c => !state.done[c.file]);
+  return i < 0 ? 0 : i;
+}
+
+audio.addEventListener("play",  () => {
+  listened = true;
+  $("play").innerHTML = "<b>&#10073;&#10073;</b>Pause";
+});
+audio.addEventListener("pause", () => {
+  $("play").innerHTML = "<b>&#9654;</b>Play";
+  rememberPosition();
+});
+audio.addEventListener("ended", () => {
+  state.done[CHAPTERS[idx].file] = true;
+  state.pos[CHAPTERS[idx].file] = 0;
+  save(state);
+  if (idx + 1 < CHAPTERS.length) start(idx + 1, true);   // read straight on
+  else { paintRows(); paintResume(); }
+});
+
+/* The slider is in seconds, not percent, so dragging maps straight onto the
+   audio with no rounding drift. */
+const bar = $("seek");
+let scrubbing = false;
+
+audio.addEventListener("loadedmetadata", () => {
+  const d = audio.duration;
+  if (isFinite(d) && d > 0) bar.max = Math.floor(d);
+  if (pendingSeek != null){
+    const t = Math.min(pendingSeek, isFinite(d) ? d - 0.25 : pendingSeek);
+    pendingSeek = null;
+    try { audio.currentTime = Math.max(0, t); } catch { restoring = false; }
+  } else {
+    restoring = false;
+  }
+  paintTime();
+});
+
+/* The only place a position is ever written down.
+   currentTime reads 0 from the moment a src is set until the restore seek
+   actually lands, so an unguarded write — on pause, on pagehide, on switching
+   chapters — can overwrite a good saved place with zero. That is the bug that
+   loses somebody's spot when they open the page and close it again straight
+   away, which is exactly what "come back to it a week later" looks like. */
+function rememberPosition(){
+  if (idx < 0 || restoring) return;
+  // The cue-up rewinds three seconds so you rejoin mid-sentence. Writing that
+  // back before anything has played would walk the saved place backwards three
+  // seconds every time the page is merely opened and closed.
+  if (!listened) return;
+  const t = audio.currentTime;
+  if (!isFinite(t) || t <= 0) return;
+  state.pos[CHAPTERS[idx].file] = t;
+  save(state);
+}
+
+function paintTime(){
+  if (idx < 0) return;
+  const d = audio.duration;
+  if (!scrubbing && isFinite(audio.currentTime)) bar.value = audio.currentTime;
+  $("nowTime").textContent = clock(audio.currentTime) +
+      (isFinite(d) && d > 0 ? " / " + clock(d) : "");
+}
+
+let tick = 0;
+audio.addEventListener("timeupdate", () => {
+  if (idx < 0) return;
+  paintTime();
+  if (Date.now() - tick > 4000){        // keep the saved place fresh, cheaply
+    tick = Date.now();
+    rememberPosition();
+  }
+});
+audio.addEventListener("seeked", () => { restoring = false; paintTime(); });
+
+/* While a finger or mouse is down on the slider, timeupdate must not write to
+   it — otherwise playback drags the handle back out from under the drag, which
+   reads as "the slider doesn't work". */
+const grab    = () => { scrubbing = true; };
+const release = () => { if (scrubbing){ scrubbing = false; seek_to(+bar.value); } };
+bar.addEventListener("pointerdown", grab);
+bar.addEventListener("touchstart", grab, {passive: true});
+bar.addEventListener("keydown", grab);
+bar.addEventListener("input", () => {
+  scrubbing = true;
+  $("nowTime").textContent = clock(+bar.value) +
+      (isFinite(audio.duration) ? " / " + clock(audio.duration) : "");
+});
+bar.addEventListener("change", release);
+addEventListener("pointerup", release);
+addEventListener("touchend", release);
+
+document.querySelectorAll(".speed button").forEach(b => {
+  b.onclick = () => {
+    state.rate = +b.dataset.r;
+    audio.playbackRate = state.rate;
+    document.querySelectorAll(".speed button").forEach(o =>
+      o.setAttribute("aria-pressed", String(o === b)));
+    save(state);
+  };
+  if ((state.rate || 1) === +b.dataset.r)
+    b.setAttribute("aria-pressed", "true");
+  else b.setAttribute("aria-pressed", "false");
+});
+
+/* Lock-screen controls, so it can be run from a pocket or a bedside. */
+function media(){
+  if (!("mediaSession" in navigator)) return;
+  navigator.mediaSession.metadata = new MediaMetadata({
+    title: (CHAPTERS[idx].num ? CHAPTERS[idx].num + ". " : "") + CHAPTERS[idx].title,
+    artist: "Marilyn Strandt",
+    album: "Life & Times of Marilyn Strandt"
+  });
+  const set = (k, fn) => { try { navigator.mediaSession.setActionHandler(k, fn); } catch {} };
+  set("play",  () => audio.play());
+  set("pause", () => audio.pause());
+  set("previoustrack", () => start(idx - 1, true));
+  set("nexttrack",     () => start(idx + 1, true));
+  set("seekbackward",  () => nudge(-15));
+  set("seekforward",   () => nudge(15));
+}
+
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT") return;
+  if (e.code === "Space"){ e.preventDefault(); $("play").click(); }
+  if (e.code === "ArrowLeft")  $("back").click();
+  if (e.code === "ArrowRight") $("fwd").click();
+});
+addEventListener("pagehide", rememberPosition);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") rememberPosition();
+});
+
+paintRows(); paintResume();
+if (state.last){                        // cue it up, silent, ready to go
+  const i = CHAPTERS.findIndex(c => c.file === state.last);
+  if (i >= 0) start(i, false);
+}
+</script>
+</body>
+</html>
